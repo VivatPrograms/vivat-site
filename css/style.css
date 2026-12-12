@@ -343,7 +343,7 @@ b { font-weight: 600; color: var(--ink); }
 /* ---------- tech ---------- */
 .sec-dark { background: var(--ink); color: #fff; }
 .sec-dark .sec-head p { color: rgba(255,255,255,.6); max-width: 38em; }
-.tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tech-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .tech {
   --mx: 50%; --my: 0%;
   position: relative; display: flex; flex-direction: column; gap: 12px;
@@ -406,7 +406,7 @@ b { font-weight: 600; color: var(--ink); }
 .case-from small, .case-to small { font-size: 13px; color: var(--muted); font-weight: 500; }
 .case-arrow { width: clamp(40px, 5vw, 64px); color: var(--ink); flex: none; margin-bottom: 22px; }
 
-.case-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 40px; }
+.case-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
 .cm { display: flex; flex-direction: column; gap: 6px; padding: 22px; border: 1px solid var(--line); border-radius: var(--r); }
 .cm-lbl { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .cm-val { font: 800 clamp(30px, 3vw, 40px)/1.05 var(--head); color: var(--ink); }

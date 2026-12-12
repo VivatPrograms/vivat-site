@@ -266,6 +266,7 @@
         if (k === "visits") countUp(e.target, t.visits, (n) => fmt(n) + "+");
         else if (k === "playing") countUp(e.target, t.playing, full);
         else if (k === "likes") countUp(e.target, t.likes, (n) => fmt(n));
+        else if (k === "peak") countUp(e.target, Math.max(0, ...data.games.map(peakOf)), fmt);
         else if (k === "million") countUp(e.target, data.games.filter((g) => g.visits >= 1e6).length, String);
         else countUp(e.target, t.games, String);
       });
@@ -518,6 +519,7 @@
         const [v, ...rest] = growth(pac, new Date(data.updated)).split(" visits ");
         $(".js-pac-visits").textContent = v;
         $(".js-pac-time").textContent = rest.join(" visits ");
+        if (peakOf(pac) >= 1000) $(".js-pac-peak").textContent = fmt(peakOf(pac));
       }
       // main project (BloxNote): live numbers
       const bn = data.games.find((g) => g.universeId === 10765158336);

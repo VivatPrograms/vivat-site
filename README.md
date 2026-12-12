@@ -89,8 +89,7 @@ then click **Verify** on GitHub.
 - **Link preview image (Discord, X):** edit `og.html`, open it at `http://localhost:5180/og.html`, then save a
   1200×630 screenshot as `assets/og.png` (Edge: `msedge --headless=new --window-size=1200,630 --screenshot=assets\og.png http://localhost:5180/og.html`),
   then shrink it to the file the site uses: `python -c "from PIL import Image; Image.open('assets/og.png').convert('RGB').save('assets/og.jpg', quality=86)"`.
-- **A/B test list (Color.io case):** in `index.html`, search for `ct-list`. Tests are listed as Test 01, 02… with only their results, so nobody can copy what was changed. Each test has a small bar:
-  `--m` is how long the bar is (100% = a 30% effect), `is-good` is green, `is-bad` is red.
+- **Metric boxes (Color.io and Power a City):** in `index.html`, search for `class="cm"`. Keep 4 per case; the page reads better short.
 - **"Usually a good fit" list (contact box):** in `index.html`, search for `class="fit"`.
 - **Hero proof row (the 3 small cards under the buttons):** in `index.html`, search for `class="proof"`.
 - **Live badges on the hero picture wall:** only games with 20+ players online get one. Change the number in `js/main.js` (search `playing >= 20`).
