@@ -1,0 +1,27 @@
+{
+  "_help": "Edit this file to change what the site shows. Games come from the favorites on the Roblox profile below: favorite a game on Roblox and it shows up on the site at the next refresh (every 30 min). Use the universe ids (the 'universeId' values in data/games.json).",
+  "robloxUserId": 427702746,
+  "featured": [7133320099, 10340721921, 9639089587, 6986664188],
+  "hidden": [],
+  "extra": [],
+  "games": {
+    "7133320099":  { "name": "Color.io",                 "tag": ".io",              "blurb": "Paint the arena, trap rivals with your trail and claim the whole map." },
+    "10340721921": { "name": "Power a City",             "tag": "Tycoon",           "blurb": "Place generators, build a power grid and light up entire cities." },
+    "10765158336": { "name": "BloxNote",                 "tag": "Social deduction", "blurb": "Kira, L and the investigators. Find the killer before everyone gets deleted." },
+    "9639089587":  { "name": "Draw a Boat for Treasure", "tag": "Creative",         "blurb": "Draw any boat you can imagine and sail it out for treasure." },
+    "10767183785": { "name": "+1 Arm Stretch Escape",    "tag": "Obby",             "blurb": "Stretch your arm, grab, pull and escape. Every second makes it longer." },
+    "9815527803":  { "name": "Era of Brainrot",          "tag": "Strategy",         "blurb": "Lead a brainrot army through the ages and smash the enemy base." },
+    "9773288404":  { "name": "Draw a Car",               "tag": "Creative",         "blurb": "Draw your own car and drive it as far as it will go." },
+    "6986664188":  { "name": "Death Note",               "tag": "Social deduction", "blurb": "Write a name, hide your identity and outsmart the detectives." },
+    "8152203996":  { "name": "My Singing Baddies",       "tag": "Simulator",        "blurb": "Hatch baddies, build the coolest crew and become a millionaire." },
+    "7376489811":  { "name": "Country.io",               "tag": ".io",              "blurb": "Grow your country by capturing territory across the arena." },
+    "7448058813":  { "name": "Slither Game",             "tag": ".io",              "blurb": "Eat orbs, grow longer and become the biggest snake on the server." },
+    "7508200672":  { "name": "Emoji.io",                 "tag": ".io",              "blurb": "Claim the map as an emoji and take out rivals with your trail." },
+    "5496105541":  { "name": "Beg to Escape Poverty",    "tag": "Comedy",           "blurb": "Kicked out with nothing. Sell peanuts, beg and build a fortune." },
+    "7503692271":  { "name": "Blocks.io",                "tag": ".io",              "blurb": "Blocky territory battles: encircle, grow and defeat rivals." },
+    "10775720818": { "name": "Melt an Iceberg",          "tag": "Simulator",        "blurb": "Break the ice, melt it for coins and beat the bosses.", "isNew": true },
+    "10780599684": { "name": "One Block Horrors But NUKE","tag": "Survival",        "blurb": "Your one block drops nukes. Survive the horror nights.", "isNew": true },
+    "6541094693":  { "name": "Jump Incremental",         "tag": "Incremental",      "blurb": "Earn jumps, prestige and climb the leaderboards." },
+    "5517507795":  { "name": "Boxing Dash",              "tag": "Fighting",         "blurb": "Timing, focus and strategy while enemies come from every side." }
+  }
+}

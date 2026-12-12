@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <title>Vivat Dev | Roblox games played 100M+ times</title>
+  <meta name="description" content="I make Roblox games grow. I took Color.io from 10 players online to 826 with my own A/B testing system and led a 3-person team to a million+ players a week. 105M+ visits across 18 games.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://vivat.work/">
+  <link rel="icon" href="assets/pfp.webp" type="image/webp">
+  <link rel="apple-touch-icon" href="assets/pfp-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vivat Dev">
+  <meta property="og:url" content="https://vivat.work/">
+  <meta property="og:title" content="Vivat Dev | I make Roblox games grow">
+  <meta property="og:description" content="Color.io: 10 → 826 players online with my own A/B testing. Power a City: a million+ players a week. 105M+ visits across 18 games.">
+  <meta property="og:image" content="https://vivat.work/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vivat Dev: I make Roblox games grow. Color.io 10 to 826 players online, 105M+ visits.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/pfp.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Intro plays on every load (click / Esc skips). Failsafe: show everything after 6s even if main.js breaks.
+    (function (c) {
+      c.add("js");
+      try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) c.add("no-intro"); } catch (e) {}
+      setTimeout(function () { if (!window.__vdOK) c.add("ready", "failsafe"); }, 6000);
+      // start loading the stats right away (same URL main.js uses, so it is downloaded once)
+      try { window.__vdData = fetch("data/games.json?v=" + Math.floor(Date.now() / 3e5)).then(function (r) { return r.json(); }); } catch (e) {}
+    })(document.documentElement.classList);
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Vivat Dev","alternateName":["Vivat","VivatDev","Vivat Studios"],"jobTitle":"Roblox game developer","knowsAbout":["Roblox","Luau","Game development","A/B testing","Game analytics","Game monetization","Python","C++","JavaScript"],"url":"https://vivat.work/","image":"https://vivat.work/assets/pfp.webp","sameAs":["https://www.roblox.com/users/427702746/profile"]}
+  </script>
+</head>
+<body>
+  <div class="intro" aria-hidden="true">
+    <div class="intro-in">
+      <div class="intro-brand"><img class="js-intro-pfp" src="assets/pfp.webp" alt="" width="52" height="52"><span>Vivat Dev</span></div>
+      <div class="intro-odo"><span class="odo js-odo"></span><span class="odo-unit">M+ visits</span></div>
+      <div class="intro-pile js-intro-pile"></div>
+    </div>
+  </div>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top" aria-label="Vivat Dev home">
+        <img src="assets/pfp.webp" alt="" width="34" height="34">
+        <span>Vivat Dev</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#case">Results</a>
+        <a href="#team">Team</a>
+        <a href="#featured">Hits</a>
+        <a href="#tech">Tech</a>
+        <a href="#games">Games</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="btn btn-dark btn-sm js-discord" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
+        <span>Contact</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <p class="live-pill"><span class="dot"></span><span class="js-playing-text">Live on Roblox</span></p>
+          <h1>I make Roblox<br>games <span class="accent">grow</span></h1>
+          <p class="hero-sub">I find what makes players stay and pay, test it on real players, and keep only what wins. <span class="js-total-visits-text">105M+ visits across 18 games</span>.</p>
+          <div class="hero-cta">
+            <button class="btn btn-accent btn-lg js-discord" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Work with me</button>
+            <a class="btn btn-ghost btn-lg" href="#case">See the results</a>
+          </div>
+          <div class="proof">
+            <a class="pf" href="#case"><img class="js-gicon" data-u="7133320099" alt="" width="40" height="40"><span><b>10 → 826</b><small>Color.io online</small></span></a>
+            <a class="pf" href="#team"><img class="js-gicon" data-u="10340721921" alt="" width="40" height="40"><span><b>1M+ / week</b><small>Power a City players</small></span></a>
+            <a class="pf" href="#conversion"><span class="pf-badge" aria-hidden="true">%</span><span><b>Top 1%</b><small>payer conversion</small></span></a>
+          </div>
+        </div>
+        <div class="wall" aria-hidden="true"><div class="wall-in js-wall"></div></div>
+      </div>
+    </section>
+
+    <!-- NUMBERS -->
+    <section class="numbers" aria-label="Stats">
+      <div class="wrap">
+        <div class="num-box" data-reveal>
+          <div class="num-head">
+            <h2>In numbers</h2>
+            <p class="js-updated">Live from Roblox</p>
+          </div>
+          <div class="num-grid">
+            <div class="num num-big"><span class="num-lbl">Total visits</span><span class="num-val" data-stat="visits">100M+</span></div>
+            <div class="num"><span class="num-lbl">Playing right now</span><span class="num-val" data-stat="playing">—</span></div>
+            <div class="num"><span class="num-lbl">Games past 1M visits</span><span class="num-val" data-stat="million">—</span></div>
+            <div class="num"><span class="num-lbl">Games shipped</span><span class="num-val" data-stat="games">18</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE STUDY -->
+    <section class="sec" id="case">
+      <div class="wrap">
+        <div class="case-top" data-reveal>
+          <div class="case-copy">
+            <div class="case-tag"><img class="g-ico js-gicon" data-u="7133320099" alt="" width="40" height="40"><span class="eyebrow">Case study · Color.io</span><a class="g-live js-glive" data-u="7133320099" target="_blank" rel="noopener">Play it on Roblox</a></div>
+            <h2>From 10 players online to 826</h2>
+            <p>October 2026: Color.io had peaked at 16K players in early 2025 and was down to <b>about 10 people online</b> at quiet hours. Most devs would have let it die.</p>
+            <p>I rebuilt the core and wired my own A/B testing system into the game: every change gets tested on real players and only stays if the numbers prove it. No guessing, no "I think players will like this".</p>
+            <p>Three weeks later Roblox was showing it 9× more often. On 11 Dec 2026, <b>826 people were playing at once</b>.</p>
+            <p class="credit">Built together with <b>ykk</b> from <a href="https://manface.games/" target="_blank" rel="noopener">ManFace</a>, my partner on Color.io, who designs the UI and decides every test with me.</p>
+          </div>
+          <div class="case-hero" aria-label="Players online: about 10 before, 826 after">
+            <div class="case-from"><span>~10</span><small>online, Oct 2026</small></div>
+            <svg class="case-arrow" viewBox="0 0 64 24" aria-hidden="true"><path d="M2 12h56m-10-9 10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="case-to"><span>826</span><small>online, 11 Dec</small></div>
+          </div>
+        </div>
+
+        <figure class="trend" data-reveal>
+          <figcaption class="trend-head">
+            <div><b>Color.io players online</b><span>From nearly dead in October to 826 at once</span></div>
+            <div class="trend-key"><span class="k-line"></span>Busiest hour<span class="k-area"></span>Average across the day</div>
+          </figcaption>
+          <div class="trend-plot js-trend" role="img" aria-label=""></div>
+          <p class="trend-note">Straight from Roblox analytics. Average = all playtime that day ÷ 24 h. Roblox keeps busiest-hour data for 4 weeks only.</p>
+        </figure>
+
+        <div class="case-metrics" data-reveal>
+          <div class="cm"><span class="cm-lbl">Daily players</span><span class="cm-val">7×</span><span class="cm-note">7-day average vs October</span></div>
+          <div class="cm"><span class="cm-lbl">Day-1 retention</span><span class="cm-val">+48%</span><span class="cm-note">vs before the rework</span></div>
+          <div class="cm"><span class="cm-lbl">Session length</span><span class="cm-val">+31%</span><span class="cm-note">went up every single week</span></div>
+          <div class="cm"><span class="cm-lbl">Daily revenue</span><span class="cm-val">4×</span><span class="cm-note">in about a month</span></div>
+          <div class="cm"><span class="cm-lbl">Roblox impressions</span><span class="cm-val">9×</span><span class="cm-note">the algorithm started pushing it</span></div>
+          <div class="cm"><span class="cm-lbl">Errors</span><span class="cm-val">−82%</span><span class="cm-note">after fixing what the error logs showed</span></div>
+        </div>
+
+        <div class="bench" id="conversion" data-reveal>
+          <div class="bench-flex">
+            <div class="bf-left">
+              <span class="bf-lbl">Payer conversion</span>
+              <div class="bf-big">Top 1%</div>
+              <p class="bf-sub">of every party &amp; casual game on Roblox</p>
+            </div>
+            <div class="bf-right">
+              <div class="cmp" aria-label="Share of daily players who buy something: Color.io about 15%, a typical party and casual game about 0.45%">
+                <div class="cmp-row"><span class="cmp-lbl">Color.io, Sep–Oct</span><span class="cmp-track"><i style="--w:100%"></i></span><b>15%</b></div>
+                <div class="cmp-row is-muted"><span class="cmp-lbl">Typical game in its genre</span><span class="cmp-track"><i style="--w:3%"></i></span><b>0.45%</b></div>
+              </div>
+              <p class="bf-txt">About <b>1 in 7 daily players</b> bought something, over 30× a typical game in the genre. Even now, with most players brand new from the boom, Color.io is still top 2%.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-tests" data-reveal>
+          <div class="ct-head">
+            <h3>How: test everything, keep only what wins</h3>
+            <p>A few of the 10+ tests I ran. What each one changed stays with me, but this is what the data said.</p>
+          </div>
+          <ol class="ct-list">
+            <li><div><b>Test 01</b><span>Day-1 retention up 28%, playtime per player up 11–33%.</span></div><small class="fx is-good" style="--m:93%"><i></i>+28% day-1 retention</small><em class="v-ship">Shipped</em></li>
+            <li><div><b>Test 02</b><span>11% fewer new players quit early (<abbr class="pv" title="The chance this result was just luck. Under 0.05 counts as real.">p &lt; 0.001</abbr>). Revenue didn't change.</span></div><small class="fx is-good" style="--m:37%"><i></i>−11% early quits</small><em class="v-ship">Shipped</em></li>
+            <li><div><b>Test 03</b><span>Sessions 3% longer than the control group.</span></div><small class="fx is-good" style="--m:10%"><i></i>+3% session length</small><em class="v-ship">Shipped</em></li>
+            <li><div><b>Test 04</b><span>Better for new players, worse for returning ones. Now only new players get it.</span></div><small class="fx is-mixed" style="--m:0%"><i></i>New ↑ · returning ↓</small><em class="v-ship">New only</em></li>
+            <li><div><b>Test 05</b><span>More players left (<abbr class="pv" title="The chance this result was just luck. Under 0.05 counts as real.">p = 0.014</abbr>) and sessions got 8% shorter.</span></div><small class="fx is-bad" style="--m:27%"><i></i>−8% session length</small><em class="v-kill">Killed</em></li>
+            <li><div><b>Test 06</b><span>Sessions a bit longer, but revenue down 17% (<abbr class="pv" title="The chance this result was just luck. Under 0.05 counts as real.">p = 0.005</abbr>).</span></div><small class="fx is-bad" style="--m:57%"><i></i>−17% revenue</small><em class="v-kill">Killed</em></li>
+          </ol>
+          <p class="ct-note">p = the chance a result was just luck. Under 0.05 counts as real.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM CASE: POWER A CITY -->
+    <section class="sec sec-soft" id="team">
+      <div class="wrap">
+        <div class="case-top" data-reveal>
+          <div class="case-copy">
+            <div class="case-tag"><img class="g-ico js-gicon" data-u="10340721921" alt="" width="40" height="40"><span class="eyebrow">Case study · Power a City</span><a class="g-live js-glive" data-u="10340721921" target="_blank" rel="noopener">Play it on Roblox</a></div>
+            <h2>Leading a 3-person team to a million+ players a week</h2>
+            <p>I led Power a City from the first commit: I set the direction, wrote the plans and owned products, publishing and the store page, while Crystalized scripted and Fustis modeled.</p>
+            <p>In two weeks of August 2026 weekly players grew <b>35×</b> and Roblox showed it 28× more often. Players loved it: 95% likes, and day-1 retention held even after the peak.</p>
+            <p class="aside">I owned 40% of the game. That share alone came to about $10K, because the store was designed in from the first week, not bolted on after launch.</p>
+          </div>
+          <div class="team-card" aria-label="The team">
+            <div class="tm"><img src="assets/pfp.webp" alt="" width="44" height="44"><div><b>Vivat</b><span>Lead · design, products, publishing, data</span></div></div>
+            <div class="tm"><span class="tm-av">C</span><div><b>Crystalized</b><span>Scripting</span></div></div>
+            <div class="tm"><span class="tm-av">F</span><div><b>Fustis</b><span>3D models</span></div></div>
+            <div class="team-foot">170+ commits · one shared Rojo codebase</div>
+          </div>
+        </div>
+
+        <div class="case-metrics" data-reveal>
+          <div class="cm"><span class="cm-lbl">Players a week</span><span class="cm-val">35×</span><span class="cm-note">in two weeks of August</span></div>
+          <div class="cm"><span class="cm-lbl">Peak players online</span><span class="cm-val">5,412</span><span class="cm-note">at the same time</span></div>
+          <div class="cm"><span class="cm-lbl">Visits</span><span class="cm-val js-pac-visits">11.8M</span><span class="cm-note js-pac-time">in 6 months</span></div>
+          <div class="cm"><span class="cm-lbl">Roblox impressions</span><span class="cm-val">28×</span><span class="cm-note">in the same two weeks</span></div>
+          <div class="cm"><span class="cm-lbl">Playtime per player</span><span class="cm-val">+29%</span><span class="cm-note">still rising after the peak</span></div>
+          <div class="cm"><span class="cm-lbl">Liked</span><span class="cm-val">95%</span><span class="cm-note">of all ratings</span></div>
+        </div>
+
+        <div class="lead" data-reveal>
+          <h3>How I run a team</h3>
+          <div class="lead-grid">
+            <div class="ld"><span class="ld-n">01</span><b>Every update has a plan</b><p>Before anyone opens Studio, I write down what ships, in what order and who builds it. Crystalized and Fustis always knew what to work on next.</p></div>
+            <div class="ld"><span class="ld-n">02</span><b>All the numbers live in one doc</b><p>Prices, rewards, upgrade costs, how fast you level up. Even the exact second the first upgrade should land. If a number changes in the code, it changes in the doc too.</p></div>
+            <div class="ld"><span class="ld-n">03</span><b>Balance changes get tested first</b><p>I built an economy checker and a progression simulator. Every balance change goes through both before it ships, so nobody can break the economy by accident.</p></div>
+            <div class="ld"><span class="ld-n">04</span><b>I take the launch work</b><p>Publishing, the store page, products and checking the numbers after release are on me, so the others can stay focused on building.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN PROJECT: BLOXNOTE -->
+    <section class="sec sec-now" id="now">
+      <div class="wrap">
+        <div class="now" data-reveal>
+          <a class="now-media js-now-link" href="https://www.roblox.com/games/113832557150558" target="_blank" rel="noopener" aria-label="Play BloxNote on Roblox">
+            <img src="assets/games/10765158336-thumb.webp" alt="" width="768" height="432" loading="lazy" decoding="async">
+            <span class="js-now-live"></span>
+          </a>
+          <div class="now-copy">
+            <span class="now-tag"><span class="dot"></span>My main project right now</span>
+            <h2><img class="now-icon" src="assets/games/10765158336-icon.webp" alt="" width="44" height="44">BloxNote</h2>
+            <p class="now-lead">Kira, L and the investigators. Find the killer before everyone gets deleted.</p>
+            <p>It's the game I'm putting most of my time into right now, and it already has <span class="js-now-grow">3M visits in 3 months</span>.</p>
+            <p>My goal is to turn it into a real business without making the game worse for free players. They're the ones who keep a game alive.</p>
+            <div class="now-stats">
+              <div><b class="js-now-visits">3M</b><small>visits</small></div>
+              <div><b class="js-now-liked">92%</b><small>liked</small></div>
+              <div><b class="js-now-favs">30K</b><small>favorites</small></div>
+            </div>
+            <a class="btn btn-white js-now-link" href="https://www.roblox.com/games/113832557150558" target="_blank" rel="noopener">Play BloxNote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="sec" id="featured">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2>Biggest hits</h2>
+          <p>All still live on Roblox. Click any of them and play it yourself.</p>
+        </div>
+        <div class="feat-grid js-featured" data-reveal>
+          <div class="skeleton"></div><div class="skeleton"></div>
+          <div class="skeleton"></div><div class="skeleton"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH -->
+    <section class="sec sec-dark" id="tech">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2>Under the hood</h2>
+          <p>Everyone has AI now. The hard part is knowing what to build with it and making it actually work. Some of the systems behind my games:</p>
+        </div>
+        <div class="tech-grid">
+          <article class="tech tech-wide" data-reveal>
+            <div class="tech-main">
+              <span class="tech-n">01</span>
+              <h3>Agents that never clock out</h3>
+              <p>A remote server runs my Claude agents 24/7, every day of the year. They build, test and research around the clock, so work keeps moving even while I sleep.</p>
+              <ul><li>Claude agents</li><li>Remote server</li><li>Always on</li></ul>
+            </div>
+            <div class="uptime" aria-label="Agent server">
+              <div>Status <b><span class="dot"></span>Running</b></div>
+              <div>Schedule <b>24/7, 365 days</b></div>
+              <div>Runs <b>Claude agents</b></div>
+            </div>
+          </article>
+          <article class="tech" data-reveal>
+            <span class="tech-n">02</span>
+            <h3>AI inside Roblox Studio</h3>
+            <p>Claude wired straight into Studio through MCP. It reads the place, writes scripts, builds and playtests, while I direct and review.</p>
+            <ul><li>Claude</li><li>MCP</li><li>Luau</li></ul>
+          </article>
+          <article class="tech" data-reveal>
+            <span class="tech-n">03</span>
+            <h3>Comeback notifications</h3>
+            <p>My own server sends Roblox notifications that bring players back at the right moment.</p>
+            <ul><li>Open Cloud</li><li>Own server</li><li>Retention</li></ul>
+          </article>
+          <article class="tech" data-reveal>
+            <span class="tech-n">04</span>
+            <h3>A/B tests &amp; analytics</h3>
+            <p>An A/B test system with event tracking built into my games, so updates ship based on data instead of guesses.</p>
+            <ul><li>AnalyticsService</li><li>Experiments</li></ul>
+          </article>
+          <article class="tech" data-reveal>
+            <span class="tech-n">05</span>
+            <h3>3D asset pipeline</h3>
+            <p>Props, meshes and R15 animations made with headless Blender scripts, then uploaded and dropped into Studio automatically.</p>
+            <ul><li>Blender</li><li>Python</li><li>Open Cloud</li></ul>
+          </article>
+          <article class="tech" data-reveal>
+            <span class="tech-n">06</span>
+            <h3>Ads automation</h3>
+            <p>Sponsored ads run and reported through the Roblox Ads API, with hard spending caps and dry runs by default.</p>
+            <ul><li>Ads API</li><li>Automation</li></ul>
+          </article>
+          <article class="tech" data-reveal>
+            <span class="tech-n">07</span>
+            <h3>This website</h3>
+            <p>Pulls live stats for every game from the Roblox API every 30 minutes and redeploys itself. The numbers above are real.</p>
+            <p class="last-run" hidden><span class="dot"></span>Last refresh <b class="js-last-run"></b></p>
+            <ul><li>Node.js</li><li>GitHub Actions</li><li>Roblox API</li></ul>
+          </article>
+        </div>
+        <div class="stack" data-reveal>
+          <span>Stack</span>
+          <ul><li>Luau</li><li>Python</li><li>C++</li><li>JavaScript</li><li>HTML &amp; CSS</li><li>Node.js</li><li>Rojo</li><li>Knit</li><li>Blender</li><li>Open Cloud</li><li>Claude + MCP</li><li>GitHub Actions</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL GAMES -->
+    <section class="sec sec-soft" id="games">
+      <div class="wrap">
+        <div class="sec-head sec-head-row" data-reveal>
+          <div>
+            <h2>All games</h2>
+            <p class="js-games-count">Everything I've worked on.</p>
+          </div>
+          <div class="toolbar">
+            <div class="sorts" role="group" aria-label="Sort games">
+              <button class="sort is-on" data-sort="visits" type="button">Most visits</button>
+              <button class="sort" data-sort="playing" type="button">Playing now</button>
+              <button class="sort" data-sort="rating" type="button">Top rated</button>
+              <button class="sort" data-sort="created" type="button">Newest</button>
+            </div>
+            <label class="search"><span class="sr">Search games</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="m21 21-5-5m2-5.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg>
+              <input class="js-search" type="search" placeholder="Search" autocomplete="off">
+            </label>
+          </div>
+        </div>
+        <div class="grid js-grid" aria-live="polite"></div>
+        <p class="empty js-empty" hidden>No game with that name yet.</p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="sec" id="about">
+      <div class="wrap about-in" data-reveal>
+        <div class="about-pfp"><img src="assets/pfp.webp" alt="Vivat" width="240" height="240" loading="lazy"></div>
+        <div class="about-copy">
+          <h2>Hey, I'm Vivat</h2>
+          <p>I'm from Lithuania, and on any team I join I'm the technical one: systems, scripting, data, servers, tooling. If something technical needs doing, it gets done.</p>
+          <p>I started coding at 13, back in 2020: courses first, then three years of Python, Pygame and Godot before Roblox, with some C++ and HTML, CSS and JavaScript on the side. Along the way I got solid at object-oriented and functional programming.</p>
+          <p>Now AI is the biggest tool there is, so I build with it: my Claude agents run on a remote server 24/7, every day of the year. I learn fast, plan before I build and keep the bar high.</p>
+          <p>Since 2024 my games have been played <b class="js-total-visits-short">100M+</b> times and have earned me over $100K, mostly because I plan how a game makes money before I write the first line.</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <ol class="timeline js-timeline" data-reveal></ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="sec" id="contact">
+      <div class="wrap">
+        <div class="contact-box" data-reveal>
+          <h2>Think we'd both win from working together?</h2>
+          <p>Then DM me on Discord. If it isn't a good deal for both of us, I'll tell you straight and we both save time.</p>
+          <div class="fit">
+            <span class="fit-lbl">Usually a good fit</span>
+            <ul>
+              <li>A live game that has stalled</li>
+              <li>A new game that needs a tech lead</li>
+              <li>A store that isn't selling</li>
+            </ul>
+          </div>
+          <div class="contact-cta">
+            <button class="btn btn-white btn-lg js-discord" type="button">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
+              @vivatdev
+            </button>
+            <a class="btn btn-outline-white btn-lg" href="https://www.roblox.com/users/427702746/profile" target="_blank" rel="noopener">Roblox profile</a>
+          </div>
+          <p class="contact-live"><span class="dot"></span><span class="js-playing-end">People are playing my games right now</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <a class="brand" href="#top"><img src="assets/pfp.webp" alt="" width="28" height="28"><span>Vivat Dev</span></a>
+      <p>© <span class="js-year">2026</span> Vivat Dev. Not affiliated with Roblox Corporation.</p>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <noscript><style>.skeleton{display:none}</style></noscript>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
