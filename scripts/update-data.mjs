@@ -91,6 +91,7 @@ for (const id of ids) {
     tag: extra.tag || d.genre || "Game",
     blurb: extra.blurb || (d.description || "").split("\n").find((l) => cleanName(l).length > 20)?.trim() || "",
     isNew: !!extra.isNew,
+    peak: extra.peak || null, // most players at once ever, set by hand in site.config.json
     creator: d.creator?.name || "",
     created: d.created,
     updated: d.updated,

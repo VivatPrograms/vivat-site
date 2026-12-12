@@ -287,6 +287,9 @@
     return `${fmt(g.visits)} visits in ${when}`;
   };
 
+  // peak players at once: the hand-set record from site.config.json, or today's crowd if that's bigger
+  const peakOf = (g) => Math.max(g.peak || 0, g.playing || 0);
+
   function renderFeatured(data) {
     const now = new Date(data.updated);
     const byId = Object.fromEntries(data.games.map((g) => [g.universeId, g]));
@@ -301,6 +304,7 @@
             <span class="hit-rank">#${i + 1} · ${esc(g.tag)}</span>
             <h3>${g.icon ? `<img src="${esc(g.icon)}" alt="" width="40" height="40" decoding="async">` : ""}${esc(g.name)}</h3>
             <ul class="hit-chips">
+              ${peakOf(g) >= 1000 ? `<li class="hit-peak" title="Most people playing at the same time">${fmt(peakOf(g))} peak CCU</li>` : ""}
               ${g.playing >= 20 ? `<li><span class="dot"></span>${full(g.playing)} playing</li>` : ""}
               <li>${growth(g, now)}</li>
               ${g.rating >= 70 ? `<li>${g.rating}% liked</li>` : ""}

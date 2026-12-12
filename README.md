@@ -78,6 +78,7 @@ then click **Verify** on GitHub.
 - **Hide a game:** put its universe id in `"hidden"` in `site.config.json`.
 - **Biggest hits slider (right under the hero):** the `"featured"` list in `site.config.json` picks the games; the slider sorts them by visits by itself.
 - **Name, tag or blurb of a game:** the `"games"` section in `site.config.json`.
+- **Peak CCU on a hits slide:** `"peak"` on that game in `site.config.json` (most players at once ever; hidden under 1,000). Roblox has no public record of this, so it is set by hand.
 - **Discord button:** top of `js/main.js`. Right now it copies `vivatdev` and opens Discord.
   If you paste your Discord **User ID** in `DISCORD_USER_ID`, it opens your profile with an Add Friend button directly.
   (Discord → Settings → Advanced → turn on Developer Mode → right-click yourself → Copy User ID.)
