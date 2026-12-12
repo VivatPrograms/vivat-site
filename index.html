@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
-  <title>Vivat Dev | Roblox games played 100M+ times</title>
+  <title>Vivat | Roblox GameDev</title>
   <meta name="description" content="I make Roblox games grow. I took Color.io from 10 players online to 826 with my own A/B testing system and led a 3-person team to a million+ players a week. 105M+ visits across 18 games.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://vivat.work/">
   <link rel="icon" href="assets/pfp.webp" type="image/webp">
   <link rel="apple-touch-icon" href="assets/pfp-180.png">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Vivat Dev">
+  <meta property="og:site_name" content="Vivat">
   <meta property="og:url" content="https://vivat.work/">
-  <meta property="og:title" content="Vivat Dev | I make Roblox games grow">
+  <meta property="og:title" content="Vivat | Roblox GameDev">
   <meta property="og:description" content="Color.io: 10 → 826 players online with my own A/B testing. Power a City: a million+ players a week. 105M+ visits across 18 games.">
   <meta property="og:image" content="https://vivat.work/assets/og.jpg">
   <meta property="og:image:width" content="1200">
@@ -57,9 +57,9 @@
         <span>Vivat Dev</span>
       </a>
       <nav class="nav-links" aria-label="Main">
+        <a href="#featured">Hits</a>
         <a href="#case">Results</a>
         <a href="#team">Team</a>
-        <a href="#featured">Hits</a>
         <a href="#tech">Tech</a>
         <a href="#games">Games</a>
         <a href="#about">About</a>
@@ -109,6 +109,25 @@
             <div class="num"><span class="num-lbl">Games shipped</span><span class="num-val" data-stat="games">18</span></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- BIGGEST HITS: one big slide per game, right under the hero -->
+    <section class="sec sec-hits" id="featured">
+      <div class="wrap">
+        <div class="sec-head hits-head" data-reveal>
+          <h2>Biggest hits</h2>
+          <p>My most played games, all still live on Roblox. Click one to play it.</p>
+        </div>
+        <div class="hits" data-reveal>
+          <div class="hits-track js-featured" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Biggest hits">
+            <div class="skeleton hit-skel"></div>
+          </div>
+          <button class="hits-arrow hits-prev js-hits-prev" type="button" aria-label="Previous game" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+          <button class="hits-arrow hits-next js-hits-next" type="button" aria-label="Next game" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="hits-dots js-hits-dots"></div>
+        <div class="hits-more"><a class="btn btn-ghost" href="#games">Browse all games <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
       </div>
     </section>
 
@@ -245,20 +264,6 @@
             </div>
             <a class="btn btn-white js-now-link" href="https://www.roblox.com/games/113832557150558" target="_blank" rel="noopener">Play BloxNote</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FEATURED -->
-    <section class="sec" id="featured">
-      <div class="wrap">
-        <div class="sec-head" data-reveal>
-          <h2>Biggest hits</h2>
-          <p>All still live on Roblox. Click any of them and play it yourself.</p>
-        </div>
-        <div class="feat-grid js-featured" data-reveal>
-          <div class="skeleton"></div><div class="skeleton"></div>
-          <div class="skeleton"></div><div class="skeleton"></div>
         </div>
       </div>
     </section>

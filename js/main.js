@@ -290,23 +290,74 @@
   function renderFeatured(data) {
     const now = new Date(data.updated);
     const byId = Object.fromEntries(data.games.map((g) => [g.universeId, g]));
-    const list = data.featured.map((id) => byId[id]).filter(Boolean);
-    $(".js-featured").innerHTML = list.map((g, i) => `
-      <a class="feat" href="${esc(g.url)}" target="_blank" rel="noopener" aria-label="Play ${esc(g.name)} on Roblox">
-        <div class="feat-media">
-          ${g.thumb ? `<img src="${esc(g.thumb)}" alt="" loading="${i < 2 ? "eager" : "lazy"}" decoding="async" width="768" height="432">` : ""}
-          ${g.playing > 0 ? playLabel(g.playing) : ""}
-        </div>
-        <div class="feat-body">
-          <div class="feat-icon">${g.icon ? `<img src="${esc(g.icon)}" alt="" loading="lazy" decoding="async">` : ""}</div>
-          <div class="feat-txt">
-            <h3>${esc(g.name)}</h3>
-            <p class="feat-meta">${esc(g.tag)}${g.rating >= 70 ? ` · ${g.rating}% liked` : ""}</p>
-            <p class="feat-grow">${growth(g, now)}</p>
+    // biggest first, so the order keeps itself right as the numbers change
+    const list = data.featured.map((id) => byId[id]).filter(Boolean).sort((a, b) => b.visits - a.visits);
+    const track = $(".js-featured");
+    track.innerHTML = list.map((g, i) => `
+      <a class="hit" href="${esc(g.url)}" target="_blank" rel="noopener" aria-roledescription="slide" aria-label="${i + 1} of ${list.length}: play ${esc(g.name)} on Roblox">
+        <div class="hit-media">${g.thumb ? `<img src="${esc(g.thumb)}" alt="" decoding="async" width="768" height="432">` : ""}</div>
+        <div class="hit-info">
+          <div class="hit-txt">
+            <span class="hit-rank">#${i + 1} · ${esc(g.tag)}</span>
+            <h3>${g.icon ? `<img src="${esc(g.icon)}" alt="" width="40" height="40" decoding="async">` : ""}${esc(g.name)}</h3>
+            <ul class="hit-chips">
+              ${g.playing >= 20 ? `<li><span class="dot"></span>${full(g.playing)} playing</li>` : ""}
+              <li>${growth(g, now)}</li>
+              ${g.rating >= 70 ? `<li>${g.rating}% liked</li>` : ""}
+            </ul>
           </div>
-          <span class="feat-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
+          <span class="hit-play">Play<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg></span>
         </div>
       </a>`).join("");
+    setupHits(track, list);
+  }
+
+  // The hits slider: swipe, arrows or dots. It moves on its own every few seconds while it's
+  // on screen, pauses under the mouse, and stops for good once the visitor takes over.
+  function setupHits(track, list) {
+    const slides = [...track.children];
+    const dotsEl = $(".js-hits-dots");
+    if (slides.length < 2) return;
+    dotsEl.innerHTML = list.map((g) => `<button type="button" aria-label="Show ${esc(g.name)}"></button>`).join("");
+    const dots = [...dotsEl.children];
+    const prev = $(".js-hits-prev"), next = $(".js-hits-next");
+    prev.hidden = next.hidden = false;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let cur = 0;
+    const mark = () => dots.forEach((d, k) => d.setAttribute("aria-current", String(k === cur)));
+    const go = (i) => {
+      cur = (i + slides.length) % slides.length;
+      track.scrollTo({ left: slides[cur].offsetLeft, behavior: still ? "auto" : "smooth" });
+      mark();
+    };
+    let raf = 0;
+    track.addEventListener("scroll", () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const step = slides[1].offsetLeft - slides[0].offsetLeft;
+        cur = Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / step)));
+        mark();
+      });
+    }, { passive: true });
+    mark();
+
+    let auto = !still, paused = false, seen = false;
+    const timer = setInterval(() => { if (auto && !paused && seen && !document.hidden) go(cur + 1); }, 5000);
+    const stop = () => { auto = false; clearInterval(timer); };
+    prev.addEventListener("click", () => { stop(); go(cur - 1); });
+    next.addEventListener("click", () => { stop(); go(cur + 1); });
+    dots.forEach((d, k) => d.addEventListener("click", () => { stop(); go(k); }));
+    track.addEventListener("touchstart", stop, { passive: true });
+    track.addEventListener("wheel", (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop(); }, { passive: true });
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); stop(); go(cur + (e.key === "ArrowRight" ? 1 : -1)); }
+    });
+    const box = $(".hits");
+    box.addEventListener("pointerenter", () => (paused = true));
+    box.addEventListener("pointerleave", () => (paused = false));
+    box.addEventListener("focusin", () => (paused = true));
+    box.addEventListener("focusout", () => (paused = false));
+    new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.5 }).observe(box);
   }
 
   let sortKey = "visits", query = "";
