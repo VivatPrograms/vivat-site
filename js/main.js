@@ -11,7 +11,7 @@
 
   // Before the first Roblox release. Shown under the game years in the About timeline.
   const EARLY_YEARS = [
-    { y: "2023", title: "Moved to Roblox", text: "Took three years of coding into Luau and started building games." },
+    { y: "2023", title: "Moved to Roblox", text: "Learned Luau, the language Roblox games are coded in, and started making my own games." },
     { y: "2020", title: "Started coding at 13", text: "Courses, then Python, Pygame and Godot, plus some C++ and HTML, CSS and JavaScript." },
   ];
 
