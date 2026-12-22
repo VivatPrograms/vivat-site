@@ -42,6 +42,13 @@ jobs:
         # Without the key, or if EarthMC is down, the last list is published again.
         continue-on-error: true
 
+      - name: Refresh EarthMC falling towns
+        run: node scripts/update-raid.mjs
+        env:
+          EMC_API_KEY: ${{ secrets.EMC_API_KEY }}
+        # Same here: without the key, or if EarthMC is down, the last list is published again.
+        continue-on-error: true
+
       - name: Collect site files
         run: |
           mkdir _site
