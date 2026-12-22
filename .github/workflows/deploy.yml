@@ -35,6 +35,13 @@ jobs:
         # If Roblox is having a bad day, ship the last saved stats instead of failing.
         continue-on-error: true
 
+      - name: Refresh EarthMC join dates
+        run: node scripts/update-ages.mjs
+        env:
+          EMC_API_KEY: ${{ secrets.EMC_API_KEY }}
+        # Without the key, or if EarthMC is down, the last list is published again.
+        continue-on-error: true
+
       - name: Collect site files
         run: |
           mkdir _site

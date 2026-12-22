@@ -14,6 +14,7 @@ scripts/update-data.mjs   fetches everything from the Roblox API
 .github/workflows/deploy.yml   refresh + publish every 30 min
 og.html               source of assets/og.jpg (the link-preview image), not published
 data/colorio-trend.json   Color.io players-online chart (refresh with scripts/update-colorio-trend.py)
+hunt/ages.json            who joined EarthMC less than a day ago (scripts/update-ages.mjs, needs the EMC_API_KEY secret)
 robots.txt, sitemap.xml   tell Google the site exists and may be indexed
 ```
 
