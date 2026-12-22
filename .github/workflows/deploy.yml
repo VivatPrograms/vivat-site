@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -50,5 +50,17 @@ jobs:
         with:
           path: _site
 
+      # Right after the upload, GitHub sometimes can't find it yet and this step fails.
+      # If so, wait a bit and publish once more.
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait before trying again
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+
+      - id: retry
+        name: Publish again
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
