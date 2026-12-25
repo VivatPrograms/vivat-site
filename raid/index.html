@@ -124,13 +124,13 @@ const hg=(k,d)=>{try{return JSON.parse(localStorage.getItem('hunt-'+k))??d}catch
 let mine=null,mineLive=null;const oldSpot=()=>{const at=hg('mat',0);if(hg('mx','')!==''&&Date.now()-at<18e5)mine={x:+hg('mx'),z:+hg('mz'),yaw:null,at,neth:hg('mneth',false)}};oldSpot();
 const myPos=()=>mineLive&&Date.now()-mineLive.at<15000?mineLive:mine,isMe=n=>n.toLowerCase()==String(hg('me','')).toLowerCase(),pals=()=>new Set(hg('group',[]).map(n=>n.toLowerCase()));
 let toastT=0;const tell=s=>{$('toast').textContent=s;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').textContent='',9000)};
-let every=false,filt='d0',sel=-1,sound=false,lastOk=0,first=true,hidden=0,players=[],pal=new Set(),ac=null,hist=false;
+let every=false,filt='d0',sel=-1,alerts=false,lastOk=0,first=true,hidden=0,players=[],pal=new Set(),hist=false;
 const save=()=>{try{localStorage.setItem(LOGKEY,JSON.stringify(log.slice(0,400)))}catch(e){}};
 const hm=t=>new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 const again=(t,n,w)=>{const l=log.find(l=>l.t==t.n&&l.p==n);return l&&Date.now()-l.at<6e5&&w(l)};
 function add(t,n,what,cls){log.unshift({at:Date.now(),t:t.n,p:n,w:what,c:cls||''});log.length=Math.min(log.length,400);save()}
-function alertIn(t,n){if(!sound||pal.has(n.toLowerCase()))return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.5);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.5)}catch(e){}
-try{if(Notification.permission=='granted')new Notification(n+' entered '+t.n,{tag:t.n+n})}catch(e){}}
+function alertIn(t,n){if(!alerts||pal.has(n.toLowerCase()))return;
+try{if(Notification.permission=='granted')new Notification(n+' entered '+t.n,{tag:t.n+n,silent:true})}catch(e){}}
 function dist(t,x,z){let m=1e9;for(const[a,b]of t.c){const dx=Math.max(a*16-x,0,x-a*16-16),dz=Math.max(b*16-z,0,z-b*16-16);m=Math.min(m,Math.hypot(dx,dz))}return m}
 function onPlayers(list){const now=Date.now();lastOk=now;if(!T.length)return;const I=list.find(p=>isMe(p.name)&&p.world=='minecraft_overworld');if(I){mineLive={x:I.x,z:I.z,yaw:I.yaw,at:now,live:1};mine=null}pal=pals();players=list.filter(p=>p.world=='minecraft_overworld'&&p!=I&&(pal.has(p.name.toLowerCase())||!HIDE.includes(h32(p.name))));const pos=new Map(players.map(p=>[p.name,p]));
 for(const p of players){const own=home.get(p.name);if(own&&!own.told&&kind(own)=='fall'){own.told=p.name+' lives there and is online';add(own,p.name,'is online and lives here, so the town is saved','ok')}const i=chunk.get(Math.floor(p.x/16)+','+Math.floor(p.z/16));
@@ -183,8 +183,8 @@ function choose(i){sel=i;draw();const t=T[i],[a,b]=mid(t),s=zoomTo(t);V.fly(a,b+
 SpotReader($('loc'),s=>{if(s){mine=s;mineLive=null;hp('mx',s.x);hp('mz',s.z);hp('mat',s.at);hp('mneth',s.neth)}else if(!myPos())oldSpot();
  const a=myPos();if(!a){tell('That spot is over 30 minutes old. Copy it again in the game.');return}tell(`You're at ${Math.round(a.x)} ${Math.round(a.z)}, nether ${nether(a.x,a.z)}`);draw();const t=T[sel];
  if(t&&Math.hypot(t.s[0]-a.x,t.s[1]-a.z)<PAIR)V.fly(...fitBoth(V,a,{x:t.s[0],z:t.s[1]},$('who')));else V.fly(a.x,a.z+low2(.8),.8)},tell);
-function bar(){const f=document.activeElement?.dataset?.f,D=days(),n=k=>T.filter(t=>tabOf(t)==k&&kind(t)!='saved').length;$('bar').innerHTML=[...D.map((d,i)=>['d'+i,when(d).replace(/ (\d.*)/,'<span class="wide"> $1</span>')+' ('+n('d'+i)+')']),['ruin','Open<span class="wide"> now</span> ('+n('ruin')+')']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${filt==k}">${l}</button>`).join('')+`<button data-f="snd" aria-pressed="${sound}">${sound?'Alerts on':'<span class="wide">Turn on alerts</span><span class="slim">Alerts</span>'}</button>`;if(f)document.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true})}
-$('bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f=='snd'){sound=!sound;if(sound){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();try{Notification.requestPermission()}catch(x){}}}else filt=b.dataset.f;draw()};
+function bar(){const f=document.activeElement?.dataset?.f,D=days(),n=k=>T.filter(t=>tabOf(t)==k&&kind(t)!='saved').length;$('bar').innerHTML=[...D.map((d,i)=>['d'+i,when(d).replace(/ (\d.*)/,'<span class="wide"> $1</span>')+' ('+n('d'+i)+')']),['ruin','Open<span class="wide"> now</span> ('+n('ruin')+')']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${filt==k}">${l}</button>`).join('')+`<button data-f="snd" aria-pressed="${alerts}">${alerts?'Alerts on':'<span class="wide">Turn on alerts</span><span class="slim">Alerts</span>'}</button>`;if(f)document.querySelector(`[data-f="${f}"]`)?.focus({preventScroll:true})}
+$('bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f=='snd'){alerts=!alerts;if(alerts)try{Notification.requestPermission()}catch(x){}}else filt=b.dataset.f;draw()};
 $('list').onclick=e=>{const b=e.target.closest('.pl');if(b){choose(+b.dataset.i);if(innerWidth<=800)scrollTo({top:0,behavior:'smooth'})}};
 $('zoom').onclick=e=>{const b=e.target.closest('button');if(b)b.id=='fit'?V.fly(0,-3000,.001):V.zoom(+b.dataset.z)};
 const WP=Waypoint(()=>{try{return JSON.parse(localStorage.getItem('hunt-me'))}catch(e){return''}},n=>{try{localStorage.setItem('hunt-me',JSON.stringify(n))}catch(e){}});
